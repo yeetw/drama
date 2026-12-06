@@ -5,6 +5,8 @@
 @import 'main';
 @import 'syntax';
 
+$highlight-color: #7b9a9c;
+
 // Custom CSS
 body,
 button,
@@ -71,19 +73,15 @@ li > a:hover {
 li > a > strong {
   font-weight: 400;
   font-family: 'Huninn', sans-serif;
-  color: #7b9a9c;
+  color: $highlight-color;
 }
 li > a > strong:hover {
   font-family: 'Huninn', sans-serif;
-  color: #7b9a9c;
+  color: $highlight-color;
 }
 li > a.no-isbn {
   color: #666;
 }
-#drama-list {
-  margin-top: 2em;
-}
-
 // Footer spacing
 .page-navigation {
   margin-top: 20px;
@@ -102,6 +100,12 @@ li > a.no-isbn {
   display: flex;
   justify-content: center;
   margin-top: 15px;
+}
+.search-note {
+  color: $highlight-color;
+  font-size: 14px;
+  margin: 12px 0 16px;
+  text-align: center;
 }
 .search {
   align-items: center;

@@ -4,6 +4,7 @@ title: 追劇筆記
 ---
 
 {% include search.html %}
+<p class="search-note">藍綠色標示是特別喜歡的作品</p>
 
 {% assign dramas = site.data["drama"] | where_exp: "drama", "drama.pending != true" %}
 
