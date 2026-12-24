@@ -1,5 +1,5 @@
 <script>
-  function searchDramaList(filter) {
+  function searchDramaList(filter, requiredYear) {
     const dramaList = document.getElementById('drama-list');
     if (!dramaList) {
       return;
@@ -39,6 +39,10 @@
         shouldShow = false;
       }
 
+      if (requiredYear && date.slice(0, 4) !== requiredYear) {
+        shouldShow = false;
+      }
+
       if (requireStar && star !== 'true') {
         shouldShow = false;
       }
@@ -61,6 +65,23 @@
     const searchIcon = searchButton.querySelector('.search-icon');
     const closeIcon = searchButton.querySelector('.close-icon');
 
+    function updateSearch() {
+      const query = inputEle.value.trim().replace(/^(\d{4})$/, 'year:$1');
+      const yearFilter = /(^|\s)year:\s*(\d{4})(?=\s|$)/i;
+      const match = query.match(yearFilter);
+      searchDramaList(query.replace(yearFilter, ''), match && match[2]);
+
+      const url = new URL(window.location.href);
+      if (match) {
+        url.searchParams.set('q', query.replace(yearFilter, '$1year:$2'));
+      } else if (url.searchParams.has('q') && url.searchParams.get('q') !== query) {
+        url.searchParams.delete('q');
+      }
+      if (url.href !== window.location.href) {
+        history.replaceState(history.state, '', url);
+      }
+    }
+
     searchButton.addEventListener('click', (e) => {
       const isExpanded = searchEle.classList.contains('search--expanded');
       if (!isExpanded) {
@@ -69,16 +90,13 @@
         closeIcon.style.display = 'block';
       } else {
         inputEle.value = '';
-        searchDramaList('');
+        updateSearch();
         searchIcon.style.display = 'block';
         closeIcon.style.display = 'none';
       }
       searchEle.classList.toggle('search--expanded');
     });
-    inputEle.addEventListener('input', (e) => {
-      const filter = e.target.value.toLowerCase();
-      searchDramaList(filter);
-    });
+    inputEle.addEventListener('input', updateSearch);
 
     const params = new URLSearchParams(window.location.search);
     const q = params.get('q');
@@ -87,7 +105,7 @@
       searchEle.classList.add('search--expanded');
       searchIcon.style.display = 'none';
       closeIcon.style.display = 'block';
-      searchDramaList(q);
+      updateSearch();
     }
 
     /* Handle scroll event to fix search button on top. */
