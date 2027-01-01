@@ -76,8 +76,8 @@
 
     function updateSearch() {
       const input = inputEle.value.trim();
-      const query = dramaTypes.has(input) ? 'type:' + input : input.replace(/^(\d{4})$/, 'year:$1');
-      const yearFilter = /(^|\s)year:\s*(\d{4})(?=\s|$)/i;
+      const query = dramaTypes.has(input) ? 'type:' + input : input;
+      const yearFilter = /(^|\s)(?:year:\s*)?(\d{4})(?=\s|$)/i;
       const typeFilter = /(^|\s)type:\s*(\S+)/i;
       const starFilter = /(^|\s)star(?::\s*true)?(?=\s|$)/gi;
       const year = query.match(yearFilter);
