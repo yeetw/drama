@@ -5,6 +5,7 @@
 @import 'main';
 @import 'syntax';
 
+$drama-text-color: #4f5455;
 $highlight-color: #7b9a9c;
 
 // Custom CSS
@@ -44,7 +45,7 @@ h1.drama {
   margin-bottom: 0.25em;
 }
 h2 {
-  color: #888888;
+  color: $drama-text-color;
   font-family: 'Huninn', sans-serif;
   font-weight: 500;
   font-size: 18px;
@@ -64,12 +65,12 @@ li > a {
   border-bottom: 0px;
   font-family: 'Huninn', sans-serif;
   font-size: 16px;
-  color: #4f5455;
+  color: $drama-text-color;
 }
 li > a:hover {
   text-decoration: underline;
   font-family: 'Huninn', sans-serif;
-  color: #4f5455;
+  color: $drama-text-color;
 }
 li > a > strong {
   font-weight: 400;
