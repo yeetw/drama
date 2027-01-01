@@ -70,16 +70,27 @@
     const searchButton = document.getElementById('searchButton');
     const searchIcon = searchButton.querySelector('.search-icon');
     const closeIcon = searchButton.querySelector('.close-icon');
+    const dramaTypes = new Set(Array.from(
+      document.querySelectorAll('#drama-list li[data-type]'), item => item.dataset.type
+    ));
 
     function updateSearch() {
-      const query = inputEle.value.trim().replace(/^(\d{4})$/, 'year:$1');
+      const input = inputEle.value.trim();
+      const query = dramaTypes.has(input) ? 'type:' + input : input.replace(/^(\d{4})$/, 'year:$1');
       const yearFilter = /(^|\s)year:\s*(\d{4})(?=\s|$)/i;
-      const match = query.match(yearFilter);
-      searchDramaList(query.replace(yearFilter, ''), match && match[2]);
+      const typeFilter = /(^|\s)type:\s*(\S+)/i;
+      const starFilter = /(^|\s)star(?::\s*true)?(?=\s|$)/gi;
+      const year = query.match(yearFilter);
+      const filter = query.replace(yearFilter, '').replace(starFilter, '$1star');
+      searchDramaList(filter, year && year[2]);
 
       const url = new URL(window.location.href);
-      if (match) {
-        url.searchParams.set('q', query.replace(yearFilter, '$1year:$2'));
+      if (year || typeFilter.test(query) || starFilter.test(query)) {
+        const normalized = query
+          .replace(yearFilter, '$1year:$2')
+          .replace(typeFilter, '$1type:$2')
+          .replace(starFilter, '$1star:true');
+        url.searchParams.set('q', normalized);
       } else if (url.searchParams.has('q') && url.searchParams.get('q') !== query) {
         url.searchParams.delete('q');
       }
