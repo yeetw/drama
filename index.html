@@ -6,25 +6,39 @@ title: 追劇筆記
 {% include search.html %}
 <p class="search-note">藍綠色標示是特別喜歡的作品</p>
 
-{% assign dramas = site.data["drama"] | where_exp: "drama", "drama.pending != true" %}
+{% include drama-years.html %}
 
-<ol id="drama-list">
-  {% for drama in dramas %}
-    <li
-      star="{{ drama.star }}"
-      data-type="{{ drama.type | escape }}"
-      platform="{{ drama.platform }}"
-      date="{{ drama.date }}">
-      <a
-        onclick="handleTooltipClick(event, this)"
-        class="tooltip">
-        {% if drama.star %}<strong>{% endif %}
-        {{ drama.type }}《{{ drama.name }}》{% if drama.series %}{{ drama.series }}{% endif %}
-        {% if drama.star %}</strong>{% endif %}
-        {% if drama.comment %}
-          <span class="tooltiptext">{{ drama.comment | newline_to_br | strip_newlines }}</span>
-        {% endif %}
-      </a>
-    </li>
+<div id="drama-list">
+  {% for key in drama_years %}
+    {% assign dramas = site.data[key] | where_exp: "drama", "drama.pending != true" %}
+    {% if dramas.size == 0 %}{% continue %}{% endif %}
+    {% assign year = key | slice: 0, 4 %}
+    {% assign default_date = year %}
+    {% if key == archive_key %}{% assign default_date = "" %}{% endif %}
+    <div class="drama-year">
+      <h2 id="year-{{ year }}">{{ year }} 年{% if key == archive_key %}及以前{% endif %}
+        <span class="year-total">． {{ dramas.size }} 部</span>
+      </h2>
+      <ol>
+        {% for drama in dramas %}
+          <li
+            {% if drama.star %}star="true"{% endif %}
+            data-type="{{ drama.type | escape }}"
+            platform="{{ drama.platform }}"
+            date="{{ drama.date | default: default_date }}">
+            <a
+              onclick="handleTooltipClick(event, this)"
+              class="tooltip">
+              {% if drama.star %}<strong>{% endif %}
+              {{ drama.type }}《{{ drama.name }}》{% if drama.series %}{{ drama.series }}{% endif %}
+              {% if drama.star %}</strong>{% endif %}
+              {% if drama.comment %}
+                <span class="tooltiptext">{{ drama.comment | newline_to_br | strip_newlines }}</span>
+              {% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
   {% endfor %}
-</ol>
+</div>

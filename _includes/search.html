@@ -54,7 +54,13 @@
         );
       }
 
-      lis[i].style.display = shouldShow ? 'list-item' : 'none';
+      lis[i].hidden = !shouldShow;
+    }
+
+    for (const group of dramaList.querySelectorAll('.drama-year')) {
+      const count = group.querySelectorAll('li:not([hidden])').length;
+      group.hidden = count === 0;
+      group.querySelector('.year-total').textContent = `． ${count} 部`;
     }
   }
 

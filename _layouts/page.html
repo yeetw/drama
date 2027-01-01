@@ -24,7 +24,12 @@ layout: default
     <button class="slide-menu__close" onclick="toggleMenu()">✕</button>
   </div>
   <ul class="slide-menu__list">
-    {% assign dramas = site.data["drama"] | where_exp: "drama", "drama.pending != true" %}
+    {% include drama-years.html %}
+    {% assign dramas = "" | split: "" %}
+    {% for key in drama_years %}
+      {% assign dramas = dramas | concat: site.data[key] %}
+    {% endfor %}
+    {% assign dramas = dramas | where_exp: "drama", "drama.pending != true" %}
     {% assign movies = dramas | where: "type", "電影" %}
     {% assign animations = dramas | where: "type", "動畫" %}
     {% assign japanese_dramas = dramas | where: "type", "日劇" %}

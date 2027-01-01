@@ -1,0 +1,12 @@
+{% assign archive_key = "2024-and-earlier" %}
+{% assign drama_years = "" | split: "" %}
+{% assign files = site.data | sort %}
+{% for file in files reversed %}
+  {% unless file[1] %}{% continue %}{% endunless %}
+  {% assign key = file[0] %}
+  {% assign year = key | plus: 0 %}
+  {% assign year_key = year | append: "" %}
+  {% if key == archive_key or year >= 1000 and year <= 9999 and key == year_key %}
+    {% assign drama_years = drama_years | push: key %}
+  {% endif %}
+{% endfor %}
