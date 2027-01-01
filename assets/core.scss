@@ -108,6 +108,15 @@ li > a.no-isbn {
   font-size: 14px;
   margin: 12px 0 16px;
   text-align: center;
+
+  a {
+    border-bottom-color: currentColor;
+
+    &:hover,
+    &:focus-visible {
+      color: darken($highlight-color, 20%);
+    }
+  }
 }
 .search {
   align-items: center;

@@ -68,6 +68,7 @@
     const searchEle = document.getElementById('search');
     const inputEle = document.getElementById('searchInput');
     const searchButton = document.getElementById('searchButton');
+    const starredLink = document.getElementById('starred-dramas-link');
     const searchIcon = searchButton.querySelector('.search-icon');
     const closeIcon = searchButton.querySelector('.close-icon');
     const dramaTypes = new Set(Array.from(
@@ -83,6 +84,10 @@
       const year = query.match(yearFilter);
       const filter = query.replace(yearFilter, '').replace(starFilter, '$1star');
       searchDramaList(filter, year && year[2]);
+
+      if (starredLink) {
+        starredLink.href = year && !filter.trim() ? `?q=year:${year[2]}+star:true` : '?q=star:true';
+      }
 
       const url = new URL(window.location.href);
       if (year || typeFilter.test(query) || starFilter.test(query)) {
